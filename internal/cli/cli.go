@@ -7,7 +7,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/charmbracelet/lipgloss"
+	"charm.land/lipgloss/v2"
 	"github.com/mattn/go-isatty"
 	"golang.org/x/term"
 )
@@ -74,7 +74,7 @@ func Run(w io.Writer, getter func() string) {
 	content := lipgloss.JoinHorizontal(lipgloss.Top, emojiBlock, reasonBlock)
 
 	boxStyle := lipgloss.NewStyle().
-		Width(contentWidth+emojiWidth+3).
+		Width(contentWidth+emojiWidth+5).
 		Border(lipgloss.RoundedBorder()).
 		BorderForeground(lipgloss.Color("205")).
 		Padding(1).
@@ -82,5 +82,5 @@ func Run(w io.Writer, getter func() string) {
 		Bold(true)
 
 	//nolint:errcheck
-	io.WriteString(w, boxStyle.Render(content)+"\n")
+	lipgloss.Fprintln(w, boxStyle.Render(content))
 }

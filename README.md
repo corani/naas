@@ -3,6 +3,7 @@
 "Inspired" by <https://github.com/hotheadhacker/no-as-a-service>, from where I copied the list of reasons as well.
 
 Not intended for productive usage, though requests are logged and limited by IP to 100/minute.
+The server assumes direct connections: rate limits use the connection IP (IPv6 grouped by `/64`) and ignore forwarding headers.
 
 ## Usage
 

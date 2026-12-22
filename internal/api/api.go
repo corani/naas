@@ -19,13 +19,15 @@ import (
 
 func NewRouter(getter func() string, debug bool) *chi.Mux {
 	router := chi.NewRouter()
-	// Real IP middleware should be early in the chain
-	router.Use(middleware.RealIP)
+	// The server accepts direct connections; forwarding headers are untrusted.
+	router.Use(middleware.ClientIPFromRemoteAddr)
 	router.Use(middleware.Logger)
 	// Timeout middleware should be after Logger, before Recoverer
 	router.Use(middleware.Timeout(1 * time.Second))
 	router.Use(middleware.Recoverer)
-	router.Use(httprate.LimitByIP(100, time.Minute))
+	router.Use(httprate.LimitBy(100, time.Minute, func(r *http.Request) (string, error) {
+		return httprate.CanonicalizeIP(middleware.GetClientIP(r.Context())), nil
+	}))
 
 	// `/ping`: health check endpoint
 	router.Use(middleware.Heartbeat("/ping"))
