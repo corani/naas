@@ -3,7 +3,7 @@ module github.com/corani/naas
 go 1.24.3
 
 require (
-	github.com/charmbracelet/lipgloss v1.1.0
+	github.com/charmbracelet/lipgloss v1.1.1
 	github.com/go-chi/chi/v5 v5.5.0
 	github.com/go-chi/httprate v0.15.0
 	github.com/mattn/go-isatty v0.0.24
