@@ -2,6 +2,7 @@ package api
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -9,6 +10,40 @@ import (
 
 	"github.com/stretchr/testify/require"
 )
+
+func TestRateLimitUsesConnectionIP(t *testing.T) {
+	for _, tc := range []struct {
+		name    string
+		initial string
+		blocked string
+		other   string
+	}{
+		{"IPv4", "192.0.2.1:1234", "192.0.2.1:5678", "192.0.2.2:1234"},
+		{"IPv6", "[2001:db8::1]:1234", "[2001:db8::2]:5678", "[2001:db8:0:1::1]:1234"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			router := NewRouter(func() string { return "test-reason" }, false)
+			for i := range 102 {
+				req := httptest.NewRequest(http.MethodGet, "/no", nil)
+				req.RemoteAddr = tc.initial
+				want := http.StatusOK
+				switch i {
+				case 100:
+					req.RemoteAddr = tc.blocked
+					want = http.StatusTooManyRequests
+				case 101:
+					req.RemoteAddr = tc.other
+				}
+				for _, header := range []string{"X-Forwarded-For", "X-Real-IP", "True-Client-IP"} {
+					req.Header.Set(header, fmt.Sprintf("203.0.113.%d", i+1))
+				}
+				w := httptest.NewRecorder()
+				router.ServeHTTP(w, req)
+				require.Equal(t, want, w.Code, "request %d", i+1)
+			}
+		})
+	}
+}
 
 func TestVersionRoute(t *testing.T) {
 	getter := func() string { return "test-reason" }

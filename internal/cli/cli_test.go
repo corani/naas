@@ -8,6 +8,8 @@ import (
 )
 
 func TestRun_PrintsGetterOutput(t *testing.T) {
+	t.Setenv("NO_COLOR", "1")
+
 	var buf bytes.Buffer
 
 	getter := func() string { return "hello, world" }
@@ -19,4 +21,5 @@ func TestRun_PrintsGetterOutput(t *testing.T) {
 
 	require.Contains(t, got, want,
 		"Run() output should contain the reason text")
+	require.NotContains(t, got, "\x1b", "Run() output should respect NO_COLOR")
 }
