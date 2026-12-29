@@ -1,13 +1,13 @@
-# charm.land/lipgloss/v2 v2.1.1
+# charm.land/lipgloss/v2 v2.1.2
 ## explicit; go 1.26.0
 charm.land/lipgloss/v2
 # github.com/charmbracelet/colorprofile v0.4.3
 ## explicit; go 1.25.0
 github.com/charmbracelet/colorprofile
-# github.com/charmbracelet/ultraviolet v0.0.0-20260811164956-006e29f97886
-## explicit; go 1.25.0
+# github.com/charmbracelet/ultraviolet v0.0.0-20261229025949-248a43a2084f
+## explicit; go 1.26.0
 github.com/charmbracelet/ultraviolet
-# github.com/charmbracelet/x/ansi v0.11.8
+# github.com/charmbracelet/x/ansi v0.11.9
 ## explicit; go 1.24.2
 github.com/charmbracelet/x/ansi
 github.com/charmbracelet/x/ansi/kitty
@@ -43,8 +43,8 @@ github.com/lucasb-eyer/go-colorful
 # github.com/mattn/go-isatty v0.0.24
 ## explicit; go 1.20
 github.com/mattn/go-isatty
-# github.com/mattn/go-runewidth v0.0.24
-## explicit; go 1.20
+# github.com/mattn/go-runewidth v0.0.30
+## explicit; go 1.23
 github.com/mattn/go-runewidth
 # github.com/muesli/cancelreader v0.2.2
 ## explicit; go 1.17
@@ -59,7 +59,7 @@ github.com/stretchr/testify/assert/yaml
 github.com/stretchr/testify/internal/difflib
 github.com/stretchr/testify/internal/spew
 github.com/stretchr/testify/require
-# github.com/xo/terminfo v0.0.0-20220910002029-abceb7e1c41e
+# github.com/xo/terminfo v1.0.0
 ## explicit; go 1.19
 github.com/xo/terminfo
 # github.com/zeebo/xxh3 v1.0.2
